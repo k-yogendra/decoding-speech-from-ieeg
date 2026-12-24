@@ -223,6 +223,12 @@ more active during music, when the scenes are different. The timing model fits a
 area. Part of this may come from the preprocessing, because subtracting the average of all
 electrodes spreads a strong signal to the others.
 
+The [animation](../results/animation/brain_light.gif) shows the same result over time. It plays the
+high-frequency activity of all patients in step on the left side of the template brain. Activity is
+given relative to each electrode's own average and spread over the film, and averaged over
+neighbouring electrodes (Gaussian weights with a width of 6 mm) with one vote per patient. Places
+where only one patient has electrodes stay grey.
+
 Electrode placement explains part of the difference between patients. The AUC of all electrodes
 together rises with the number on the STG and supramarginal gyrus (Spearman correlation 0.44, p =
 0.003) and less with the number of all electrodes (0.31, p = 0.04). It is not the whole story.

@@ -9,6 +9,8 @@ from ieegspeech.experiments import anatomy as anatomy_stage
 from ieegspeech.experiments import case, cohort, mapping
 from ieegspeech.study import Config, Study
 
+from .conftest import BLOCK
+
 
 @pytest.fixture(scope="module")
 def study(data_folder, tmp_path_factory):
@@ -37,6 +39,15 @@ def test_true_labels_are_among_the_relabelings(study):
     assert a["real"].sum() == 1
     t = study.table("cohort_decoders").query("decoder == 'logreg' and split == 'block'")
     np.testing.assert_allclose(a["bal_acc"][:, a["real"]].ravel(), t["bal_acc"], atol=0.01)
+
+
+def test_saved_activity_follows_the_blocks(study):
+    a = study.arrays("cohort_activity")
+    assert a["activity"].shape == (len(a["channels"]), len(a["time"]))
+    speech = (a["time"] // BLOCK) % 2 == 1
+    change = a["activity"][:, speech].mean(1) - a["activity"][:, ~speech].mean(1)
+    planted = np.char.startswith(a["channels"].astype(str), "T")
+    assert change[planted].min() > np.abs(change[~planted]).max()
 
 
 def test_the_signal_is_found_in_the_channels_that_hold_it(study):

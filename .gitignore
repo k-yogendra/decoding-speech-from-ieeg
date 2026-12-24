@@ -12,6 +12,10 @@ dist/
 data/
 cache/
 
+# Videos and still pictures for web pages, made by `ieegspeech animate --video`
+results/animation/*.mp4
+results/animation/brain_*.png
+
 # Editors and OS
 .DS_Store
 .ipynb_checkpoints/

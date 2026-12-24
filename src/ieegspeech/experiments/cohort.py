@@ -19,6 +19,7 @@ def run(study: Study):
     decoders(study, patients)
     pauses(study, patients)
     electrodes(study, patients)
+    activity(study, patients)
     permutation(study, patients)
 
 
@@ -119,6 +120,37 @@ def _electrode_job(study, sub):
             }
         )
     return rows
+
+
+ACTIVITY_SCALE = 20  # steps per standard deviation, so that the activity fits into bytes
+
+
+def activity(study, patients):
+    """High-frequency power of every electrode on the clock of the film, for the animation."""
+    blocks = study.recording(patients[0]).blocks
+    length = blocks["onset"].iloc[-1] - blocks["onset"].iloc[0] + blocks["duration"].iloc[-1]
+    time = np.arange(0, round(2 * length) + 1) / 2
+    found = study.map(_activity_job, [(study, sub, time) for sub in patients])
+    study.save_arrays(
+        "cohort_activity",
+        patients=np.repeat(patients, [len(channels) for channels, _ in found]),
+        channels=np.concatenate([channels for channels, _ in found]),
+        time=time,
+        activity=np.concatenate([values for _, values in found]),
+    )
+
+
+def _activity_job(study, sub, time):
+    """Averages over 1 s, relative to the electrode's own mean and spread over the film."""
+    rec = study.recording(sub)
+    clock = rec.times - rec.blocks["onset"].iloc[0]
+    hfb = rec.env[list(signals.BANDS).index("hfb")].astype(float)
+    total = np.pad(hfb.cumsum(1), ((0, 0), (1, 0)))
+    a = np.searchsorted(clock, np.maximum(time - 0.5, 0))
+    b = np.searchsorted(clock, np.minimum(time + 0.5, time[-1]))
+    mean = (total[:, b] - total[:, a]) / (b - a)
+    z = (mean - mean.mean(1, keepdims=True)) / mean.std(1, keepdims=True)
+    return rec.channels, np.clip(np.round(ACTIVITY_SCALE * z), -127, 127).astype(np.int8)
 
 
 def block_means(rec, band="hfb"):

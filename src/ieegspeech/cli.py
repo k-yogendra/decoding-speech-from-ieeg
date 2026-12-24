@@ -22,9 +22,11 @@ def main(argv=None):
     run.add_argument("stage", choices=[*STAGES, "all"])
     run.add_argument("--workers", type=int, default=None, help="parallel worker processes")
     fig = sub.add_parser("figures", help="redraw the figures and summary.md from saved results")
-    for p in (get, run, fig):
+    film = sub.add_parser("animate", help="brain activity during the film, as a GIF or a video")
+    film.add_argument("--video", action="store_true", help="MP4 of the whole film, not a GIF")
+    for p in (get, run, fig, film):
         p.add_argument("--data", default="data", help="folder with the recordings")
-    for p in (run, fig):
+    for p in (run, fig, film):
         p.add_argument("--results", default="results", help="folder for tables and figures")
         p.add_argument("--cache", default="cache", help="folder for cached envelopes")
     args = parser.parse_args(argv)
@@ -47,6 +49,15 @@ def main(argv=None):
         data=args.data,
         workers=getattr(args, "workers", None),
     )
+    if args.command == "animate":
+        from . import animation
+
+        jobs = [(study, theme, args.video) for theme in animation.THEMES]
+        paths = [p for written in study.map(animation.animate, jobs) for p in written]
+        paths.append(animation.card(study))
+        print("wrote", ", ".join(str(p) for p in paths))
+        return
+
     if args.command == "run":
         for name in STAGES if args.stage == "all" else [args.stage]:
             start = time.time()

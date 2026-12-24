@@ -76,7 +76,10 @@ def _block_strip(ax, onsets, length, word_onsets):
 # ------------------------------------------------------------------ brains
 
 
-def draw_brain(ax, fs_dir, side="lh"):
+TONE = {"base": 0.52, "light": 0.42, "fold": 0.08, "tint": (1.0, 1.0, 1.0)}
+
+
+def draw_brain(ax, fs_dir, side="lh", tone=TONE):
     """Shaded side view of the template's outer surface."""
     vertices, triangles, sulc = anatomy.pial_surface(fs_dir, side)
     corners = vertices[triangles]
@@ -89,10 +92,10 @@ def draw_brain(ax, fs_dir, side="lh"):
     light = np.array([toward * 0.8, 0.15, 0.6])
     shade = np.clip(normal @ (light / np.linalg.norm(light)), 0, 1)
     fold = sulc[triangles[facing]].mean(1) > 0
-    grey = np.clip(0.52 + 0.42 * shade - 0.08 * fold, 0, 1)[depth]
+    grey = np.clip(tone["base"] + tone["light"] * shade - tone["fold"] * fold, 0, 1)[depth]
     faces = PolyCollection(
         corners[depth][:, :, 1:],
-        facecolors=np.repeat(grey[:, None], 3, axis=1),
+        facecolors=np.clip(grey[:, None] * np.array(tone["tint"]), 0, 1),
         edgecolors="face",
         linewidths=0.2,
         rasterized=True,

@@ -17,11 +17,15 @@ reproduced with one command.
 
 The full write-up is in [docs/report.md](docs/report.md).
 
-![Decoded probability of speech in every patient over the film](results/figures/film.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/animation/brain_dark.gif">
+  <img alt="Brain activity of 39 patients and the output of the decoder while the film plays" src="results/animation/brain_light.gif" width="720">
+</picture>
 
-Each row is one patient and each column one moment of the film. White marks at the top show when
-words are spoken. The decoder finds the speech blocks in most patients, and its output falls again
-when the actors pause.
+Everybody watched the same film, so the recordings can be played in step on one brain. This is the
+first 150 s, ten times faster than real time. Grey dots are 2,386 electrodes from 39 patients, and
+the brain is blue where high-frequency activity is above its average. The superior temporal gyrus
+lights up when people talk. The line below is the output of the decoder for blocks it has not seen.
 
 ## Findings
 
@@ -41,6 +45,12 @@ when the actors pause.
   supramarginal gyrus, and this turns out to be an exception among the 26 patients recorded there.
 
 ## Results in 46 patients
+
+![Decoded probability of speech in every patient over the film](results/figures/film.png)
+
+Each row is one patient and each column one moment of the film. White marks at the top show when
+words are spoken. The decoder finds the speech blocks in most patients, and its output falls again
+when the actors pause.
 
 | Decoder | Balanced accuracy | Lowest and highest | AUC | Blocks correct of 13 |
 |---|---:|---:|---:|---:|
@@ -116,6 +126,13 @@ is checked against its SHA-256 hash.
 uv run ieegspeech download --all
 ```
 
+Make the animation at the top of this page, or a video of the whole film with `--video`. This needs
+[ffmpeg](https://ffmpeg.org).
+
+```bash
+uv run ieegspeech animate
+```
+
 Run the whole study, or one stage of it. The stages are `settings`, `case`, `cohort`, `anatomy`
 and `mapping`.
 
@@ -170,10 +187,11 @@ src/ieegspeech/
     anatomy.py         brain area of every electrode
     mapping.py         response to sound and preference for speech
   plots.py             draws every figure from the saved results
+  animation.py         brain activity of all patients during the film, as a GIF or a video
   summary.py           statistics over patients, and results/summary.md
   cli.py               the ieegspeech command
 tests/                 unit tests and one run of the whole study on made-up recordings
-results/               tables, small arrays for the figures, figures and summary.md
+results/               tables, small arrays for the figures, figures, animation and summary.md
 docs/report.md         the full write-up
 ```
 
@@ -195,7 +213,7 @@ docs/report.md         the full write-up
 - A patient whose electrode positions lie off the brain gets no brain areas.
 - The download joins its parts, goes on after an interruption and refuses a file with the wrong
   hash.
-- Statistics over patients count each patient once.
+- Statistics over patients and the animation count each patient once.
 - The whole study runs end to end on made-up recordings, gives the same result for any number of
   workers, and the figures can be redrawn from the saved tables.
 
