@@ -1,0 +1,43 @@
+setting,fold,val_loss
+"cnn, lr 1e-3, 16 filters",1,0.275489
+"cnn, lr 1e-3, 16 filters",2,0.335448
+"cnn, lr 1e-3, 16 filters",3,0.495797
+"cnn, lr 1e-3, 16 filters",4,0.330072
+"cnn, lr 1e-3, 16 filters",5,0.202436
+"cnn, lr 1e-3, 16 filters",6,0.398642
+"cnn, lr 3e-4, 16 filters",1,0.302833
+"cnn, lr 3e-4, 16 filters",2,0.334022
+"cnn, lr 3e-4, 16 filters",3,0.451526
+"cnn, lr 3e-4, 16 filters",4,0.329023
+"cnn, lr 3e-4, 16 filters",5,0.207857
+"cnn, lr 3e-4, 16 filters",6,0.382432
+"cnn, lr 3e-4, 8 filters",1,0.310705
+"cnn, lr 3e-4, 8 filters",2,0.328977
+"cnn, lr 3e-4, 8 filters",3,0.426092
+"cnn, lr 3e-4, 8 filters",4,0.325421
+"cnn, lr 3e-4, 8 filters",5,0.218142
+"cnn, lr 3e-4, 8 filters",6,0.394685
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",1,0.311714
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",2,0.326028
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",3,0.425664
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",4,0.326166
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",5,0.21942
+"cnn, lr 3e-4, 8 filters, weight decay 0.1",6,0.395152
+"lstm, lr 1e-3, 32 units",1,0.353407
+"lstm, lr 1e-3, 32 units",2,0.332148
+"lstm, lr 1e-3, 32 units",3,0.503316
+"lstm, lr 1e-3, 32 units",4,0.452651
+"lstm, lr 1e-3, 32 units",5,0.21364
+"lstm, lr 1e-3, 32 units",6,0.355056
+"lstm, lr 3e-4, 32 units",1,0.385433
+"lstm, lr 3e-4, 32 units",2,0.344822
+"lstm, lr 3e-4, 32 units",3,0.49928
+"lstm, lr 3e-4, 32 units",4,0.435241
+"lstm, lr 3e-4, 32 units",5,0.233879
+"lstm, lr 3e-4, 32 units",6,0.374601
+"lstm, lr 3e-4, 16 units",1,0.360023
+"lstm, lr 3e-4, 16 units",2,0.332299
+"lstm, lr 3e-4, 16 units",3,0.491384
+"lstm, lr 3e-4, 16 units",4,0.408123
+"lstm, lr 3e-4, 16 units",5,0.215837
+"lstm, lr 3e-4, 16 units",6,0.410183

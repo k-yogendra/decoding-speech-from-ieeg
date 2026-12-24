@@ -1,0 +1,5 @@
+split,decoder,bal_acc,auc
+block,logreg,0.864571,0.928931
+block,cnn,0.862637,0.91903
+random,logreg,0.983109,0.997436
+random,cnn,0.993895,0.999334

@@ -1,0 +1,5 @@
+region,cnn_auc_drop
+temporal,0.24776
+parietal,-0.0113108
+frontal,-0.00208805
+occipital,0.000474834
