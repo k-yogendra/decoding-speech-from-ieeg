@@ -1,0 +1,58 @@
+[project]
+name = "ieegspeech"
+version = "0.1.0"
+description = "Decoding speech from intracranial EEG of 46 patients who watched the same film"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yogendra Kumar" }]
+keywords = ["intracranial EEG", "ECoG", "speech", "neural decoding", "brain-computer interface", "neuroscience", "mne"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "dipy>=1.9",
+    "joblib>=1.4",
+    "matplotlib>=3.8",
+    "mne>=1.8",
+    "nibabel>=5.2",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5,<1.10",
+    "scipy>=1.13",
+    "torch>=2.4",
+]
+
+[project.scripts]
+ieegspeech = "ieegspeech.cli:main"
+
+[project.urls]
+Repository = "https://github.com/k-yogendra/decoding-speech-from-ieeg"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ieegspeech"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

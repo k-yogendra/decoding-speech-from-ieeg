@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Decoding speech from intracranial EEG: one decoder in 46 patients who watched the same film"
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Yogendra
+repository-code: "https://github.com/k-yogendra/decoding-speech-from-ieeg"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-24
